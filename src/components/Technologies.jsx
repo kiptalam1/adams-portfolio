@@ -4,12 +4,16 @@ import {
   SiJavascript,
   SiJest,
   SiMongodb,
+  SiNestjs,
+  SiNextdotjs,
   SiNodedotjs,
   SiPostgresql,
   SiReact,
   SiSocketdotio,
   SiTailwindcss,
+  SiTanstack,
   SiTypescript,
+  SiVitest,
 } from "react-icons/si";
 import { VscGithub } from "react-icons/vsc";
 
@@ -18,15 +22,18 @@ const skillGroups = [
     name: "Frontend",
     skills: [
       { name: "React", icon: SiReact, color: "#61DAFB" },
+      { name: "Next.js", icon: SiNextdotjs, color: "#8A8A8A" },
       { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
       { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
       { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+      { name: "TanStack Query", icon: SiTanstack, color: "#FF4154" },
     ],
   },
   {
     name: "Backend & databases",
     skills: [
       { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
+      { name: "NestJS", icon: SiNestjs, color: "#E0234E" },
       { name: "Express", icon: SiExpress, color: "#8A8A8A" },
       { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
       { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
@@ -39,6 +46,7 @@ const skillGroups = [
       { name: "Git", icon: SiGit, color: "#F05032" },
       { name: "GitHub", icon: VscGithub, color: "#8A8A8A" },
       { name: "Jest", icon: SiJest, color: "#C21325" },
+      { name: "Vitest", icon: SiVitest, color: "#6E9F18" },
     ],
   },
 ];
