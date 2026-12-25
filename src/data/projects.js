@@ -1,8 +1,17 @@
+const kaziLogo = "https://raw.githubusercontent.com/kiptalam1/Kazi/main/client/public/logo.png";
 const productsImage = new URL("../assets/products.png", import.meta.url).href;
 const housekonektImage = new URL("../assets/housekonekt.png", import.meta.url).href;
 const projostackImage = new URL("../assets/workspaces.png", import.meta.url).href;
 
 const projectsData = [
+  {
+    title: "Kazi",
+    description:
+      "A full-stack job marketplace connecting candidates with companies and recruiters. It includes role-based access for candidates, recruiters, company administrators, and platform administrators, with email verification, secure authentication, job management, and application workflows.",
+    tech: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "TanStack Query"],
+    image: kaziLogo,
+    githubUrl: "https://github.com/kiptalam1/Kazi",
+  },
   {
     title: "ProjoStack",
     description:
