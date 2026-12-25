@@ -1,6 +1,49 @@
-# adams-portfolio
-my portfolio website 
+# Adams Kiptalam — Portfolio
 
-###
+Personal portfolio showcasing my work as a full-stack software developer.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+## About
+
+I build web applications across the frontend and backend, with a focus on maintainable architecture, secure access control, REST APIs, relational data modelling, multi-tenant systems, and real-time features.
+
+## Tech stack
+
+- **Frontend:** React, JavaScript, TypeScript, Tailwind CSS
+- **Backend & data:** Node.js, Express, PostgreSQL, MongoDB, Socket.IO
+- **Tools & testing:** Git, GitHub, Jest
+
+## Featured work
+
+- **ProjoStack:** Multi-tenant workspace and project management.
+- **HouseKonekt:** Property listings and real-time tenant-landlord communication.
+- **Malibaze:** E-commerce application with catalogue, cart, and order workflows.
+
+Each project includes links to its live deployment and source repository on the portfolio.
+
+## Run locally
+
+Requirements: Node.js and npm.
+
+```bash
+git clone https://github.com/kiptalam1/adams-portfolio.git
+cd adams-portfolio
+npm install
+npm run dev
+```
+
+Create a production build with:
+
+```bash
+npm run build
+```
+
+## Links
+
+- Portfolio: https://adams-kiptalam.vercel.app/
+- GitHub: https://github.com/kiptalam1
+- LinkedIn: https://linkedin.com/in/adams-kiptalam/
+- Email: adamskiptalam0@gmail.com
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](./LICENSE).
