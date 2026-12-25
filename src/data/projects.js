@@ -10,6 +10,7 @@ const projectsData = [
       "A full-stack job marketplace connecting candidates with companies and recruiters. It includes role-based access for candidates, recruiters, company administrators, and platform administrators, with email verification, secure authentication, job management, and application workflows.",
     tech: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "TanStack Query"],
     image: kaziLogo,
+    liveUrl: "https://kazi-six-blue.vercel.app/",
     githubUrl: "https://github.com/kiptalam1/Kazi",
   },
   {
