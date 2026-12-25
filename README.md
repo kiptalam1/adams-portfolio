@@ -8,17 +8,18 @@ I build web applications across the frontend and backend, with a focus on mainta
 
 ## Tech stack
 
-- **Frontend:** React, JavaScript, TypeScript, Tailwind CSS
-- **Backend & data:** Node.js, Express, PostgreSQL, MongoDB, Socket.IO
-- **Tools & testing:** Git, GitHub, Jest
+- **Frontend:** React, Next.js, JavaScript, TypeScript, Tailwind CSS, TanStack Query
+- **Backend & data:** Node.js, NestJS, Express, PostgreSQL, MongoDB, Prisma, Socket.IO
+- **Tools & testing:** Git, GitHub, Jest, Vitest
 
 ## Featured work
 
+- **Kazi:** Full-stack job marketplace with role-based access, company and recruiter workflows, and candidate applications.
 - **ProjoStack:** Multi-tenant workspace and project management.
 - **HouseKonekt:** Property listings and real-time tenant-landlord communication.
 - **Malibaze:** E-commerce application with catalogue, cart, and order workflows.
 
-Each project includes links to its live deployment and source repository on the portfolio.
+Each project includes a link to its source repository. Live demos are linked where available.
 
 ## Run locally
 
