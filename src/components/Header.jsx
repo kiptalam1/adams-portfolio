@@ -10,52 +10,49 @@ export default function Header() {
   });
 
   useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    document.documentElement.classList.toggle("dark", theme === "dark");
     localStorage.setItem("theme", theme);
   }, [theme]);
 
   function toggleTheme() {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
   }
 
-  const dot = "●";
-
   return (
-    <div className="space-y-4 max-w-4xl mx-auto">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-semibold">Adams Kiptalam</h1>
+    <header className="mx-auto max-w-4xl space-y-5">
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-3xl font-semibold tracking-tight">Adams Kiptalam</h1>
         <button
-          className="cursor-pointer hover:shadow-lg transition-all"
+          type="button"
           onClick={toggleTheme}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          className="rounded-lg p-2 transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {theme === "dark" ? (
-            <PiSunHorizon color="#FBBF24" size={20} />
+            <PiSunHorizon color="#FBBF24" size={20} aria-hidden="true" />
           ) : (
-            <GiMoonOrbit color="#818CF8" size={20} />
+            <GiMoonOrbit color="#818CF8" size={20} aria-hidden="true" />
           )}
         </button>
       </div>
-      <p className="text-lg text-muted ">
-        Full-stack Software Engineer{" "}
-        <span className="mx-2 text-gray-500">{dot}</span> Based in Kenya
+
+      <p className="text-lg text-muted">
+        Full-Stack Software Developer <span className="mx-2 text-gray-500" aria-hidden="true">•</span>
+        Based in Kenya
       </p>
-      <p className="">
-        I design and build production-grade full-stack systems, from{" "}
-        <span className="inline-flex items-center gap-1 bg-surface-muted w-fit px-2 rounded-lg">
-          <FaReact size={14} color="#61DAFB" />
-          React{" "}
+
+      <p className="max-w-3xl leading-relaxed">
+        I build production-oriented web applications, working across{" "}
+        <span className="inline-flex items-center gap-1 rounded-lg bg-surface-muted px-2 py-1">
+          <FaReact size={14} color="#61DAFB" aria-hidden="true" /> React
         </span>{" "}
-        interfaces to{" "}
-        <span className="inline-flex items-center gap-1 bg-surface-muted w-fit px-2 rounded-lg">
-          <FaNodeJs size={14} color="#68A063" /> Node.js{" "}
+        interfaces and{" "}
+        <span className="inline-flex items-center gap-1 rounded-lg bg-surface-muted px-2 py-1">
+          <FaNodeJs size={14} color="#68A063" aria-hidden="true" /> Node.js
         </span>{" "}
-        APIs, with a focus on <strong>scalability</strong>,{" "}
-        <strong>security</strong>, and <strong>maintainability</strong>.
+        backends. My work focuses on maintainable application architecture,
+        secure access control, and reliable data-driven features.
       </p>
-    </div>
+    </header>
   );
 }
