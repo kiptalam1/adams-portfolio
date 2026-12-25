@@ -6,7 +6,6 @@ import {
   SiMongodb,
   SiNodedotjs,
   SiPostgresql,
-  SiPrisma,
   SiReact,
   SiSocketdotio,
   SiTailwindcss,
@@ -14,146 +13,57 @@ import {
 } from "react-icons/si";
 import { VscGithub } from "react-icons/vsc";
 
+const skillGroups = [
+  {
+    name: "Frontend",
+    skills: [
+      { name: "React", icon: SiReact, color: "#61DAFB" },
+      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+    ],
+  },
+  {
+    name: "Backend & databases",
+    skills: [
+      { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
+      { name: "Express", icon: SiExpress, color: "#8A8A8A" },
+      { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+      { name: "Socket.IO", icon: SiSocketdotio, color: "#8A8A8A" },
+    ],
+  },
+  {
+    name: "Tools & testing",
+    skills: [
+      { name: "Git", icon: SiGit, color: "#F05032" },
+      { name: "GitHub", icon: VscGithub, color: "#8A8A8A" },
+      { name: "Jest", icon: SiJest, color: "#C21325" },
+    ],
+  },
+];
+
 export default function Technologies() {
-  const LEVELS = {
-    BEGINNER: "●○○○",
-    INTERMEDIATE: "●●○○",
-    ADVANCED: "●●●○",
-    EXPERT: "●●●●",
-  };
-
-  const skills = {
-    Frontend: [
-      {
-        name: "React",
-        icon: SiReact,
-        color: "#61DAFB",
-        darkModeFix: false,
-        level: LEVELS.ADVANCED,
-      },
-      {
-        name: "TypeScript",
-        icon: SiTypescript,
-        color: "#3178C6",
-        darkModeFix: false,
-        level: LEVELS.ADVANCED,
-      },
-      {
-        name: "JavaScript",
-        icon: SiJavascript,
-        color: "#F7DF1E",
-        darkModeFix: false,
-        level: LEVELS.ADVANCED,
-      },
-      {
-        name: "Tailwind",
-        icon: SiTailwindcss,
-        color: "#06B6D4",
-        darkModeFix: false,
-        level: LEVELS.ADVANCED,
-      },
-    ],
-    Backend: [
-      {
-        name: "Node.js",
-        icon: SiNodedotjs,
-        color: "#339933",
-        darkModeFix: false,
-        level: LEVELS.ADVANCED,
-      },
-      {
-        name: "Express",
-        icon: SiExpress,
-        color: "#000000",
-        darkModeFix: true,
-        level: LEVELS.ADVANCED,
-      },
-      {
-        name: "PostgreSQL",
-        icon: SiPostgresql,
-        color: "#4169E1",
-        darkModeFix: false,
-        level: LEVELS.ADVANCED,
-      },
-      {
-        name: "MongoDB",
-        icon: SiMongodb,
-        color: "#47A248",
-        darkModeFix: false,
-        level: LEVELS.ADVANCED,
-      },
-      {
-        name: "Prisma",
-        icon: SiPrisma,
-        color: "#2D3748",
-        darkModeFix: true,
-        level: LEVELS.EXPERT,
-      },
-      {
-        name: "Socket.io",
-        icon: SiSocketdotio,
-        color: "#010101",
-        darkModeFix: true,
-        level: LEVELS.INTERMEDIATE,
-      },
-    ],
-    Tools: [
-      {
-        name: "Git",
-        icon: SiGit,
-        color: "#F05032",
-        darkModeFix: false,
-        level: LEVELS.ADVANCED,
-      },
-      {
-        name: "GitHub",
-        icon: VscGithub,
-        color: "#181717",
-        darkModeFix: true,
-        level: LEVELS.ADVANCED,
-      },
-      {
-        name: "Jest",
-        icon: SiJest,
-        color: "#C21325",
-        darkModeFix: false,
-        level: LEVELS.INTERMEDIATE,
-      },
-    ],
-  };
-
   return (
-    <section className="space-y-4 max-w-4xl mx-auto py-8">
-      <h2 className="text-2xl font-semibold text-text">Skills</h2>
+    <section className="mx-auto max-w-4xl space-y-5 py-8" aria-labelledby="skills-heading">
+      <h2 id="skills-heading" className="text-2xl font-semibold text-text">
+        Technical Skills
+      </h2>
 
-      {Object.entries(skills).map(([category, items]) => (
-        <div key={category} className="space-y-4">
-          <h3 className="text-lg font-semibold text-text">{category}</h3>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {items.map((tech) => (
-              <div
-                key={tech.name}
-                className="flex items-center justify-between gap-3 p-3
-                bg-surface
-                border border-border
-                rounded-md
-                hover:shadow-sm transition"
+      {skillGroups.map((group) => (
+        <div key={group.name} className="space-y-3">
+          <h3 className="text-lg font-semibold text-text">{group.name}</h3>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+            {group.skills.map(({ name, icon: Icon, color }) => (
+              <li
+                key={name}
+                className="flex items-center gap-3 rounded-md border border-border bg-surface p-3 transition hover:shadow-sm"
               >
-                <div className="flex items-center gap-2">
-                  <tech.icon
-                    size={18}
-                    color={tech.color}
-                    className={`${tech.darkModeFix ? "dark:brightness-150 dark:invert" : ""}
-                    `}
-                  />
-                  <span className="text-sm text-text">{tech.name}</span>
-                </div>
-
-                <span className="text-xs text-text-muted">{tech.level}</span>
-              </div>
+                <Icon size={18} color={color} aria-hidden="true" />
+                <span className="text-sm text-text">{name}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       ))}
     </section>
