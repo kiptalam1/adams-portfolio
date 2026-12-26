@@ -43,7 +43,7 @@ export default function About() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div className="rounded-2xl border border-card-border bg-surface p-5 sm:p-6">
           <h3 className="text-sm font-semibold text-text">
             Areas I work with
           </h3>
@@ -51,7 +51,7 @@ export default function About() {
             {focusAreas.map((area) => (
               <li
                 key={area}
-                className="rounded-lg border border-border bg-surface-muted px-3 py-2 text-sm text-text-muted"
+                className="rounded-lg border border-card-border bg-surface-muted px-3 py-2 text-sm text-text-muted"
               >
                 {area}
               </li>
