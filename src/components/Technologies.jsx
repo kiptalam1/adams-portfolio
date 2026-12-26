@@ -103,7 +103,7 @@ export default function Technologies() {
                     color={color}
                     aria-hidden="true"
                   />
-                  <span className="truncate text-xs font-medium text-text sm:text-sm">
+                  <span className="min-w-0 break-words text-xs font-medium text-text sm:text-sm">
                     {name}
                   </span>
                 </li>
