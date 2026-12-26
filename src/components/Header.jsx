@@ -2,6 +2,14 @@ import { useEffect, useState } from "react";
 import { GiMoonOrbit } from "react-icons/gi";
 import { PiSunHorizon } from "react-icons/pi";
 
+function getInitialTheme() {
+  try {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
 const navigation = [
   { label: "About", href: "#about-heading" },
   { label: "Skills", href: "#skills-heading" },
@@ -10,13 +18,16 @@ const navigation = [
 ];
 
 export default function Header() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
-  });
+  const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
+
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Theme changes still apply for the current session.
+    }
   }, [theme]);
 
   function toggleTheme() {
