@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
-import { FaNodeJs, FaReact } from "react-icons/fa";
 import { GiMoonOrbit } from "react-icons/gi";
 import { PiSunHorizon } from "react-icons/pi";
 
+const navigation = [
+  { label: "About", href: "#about-heading" },
+  { label: "Skills", href: "#skills-heading" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
+
 export default function Header() {
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem("theme");
-    return saved === "dark" ? "dark" : "light";
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
   });
 
   useEffect(() => {
@@ -19,40 +24,57 @@ export default function Header() {
   }
 
   return (
-    <header className="mx-auto max-w-4xl space-y-5">
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-3xl font-semibold tracking-tight">Adams Kiptalam</h1>
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-          className="rounded-lg p-2 transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    <header
+      id="top"
+      className="-mx-5 sticky top-0 z-40 border-b border-border/70 bg-bg/90 px-5 py-4 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10"
+    >
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <a
+          href="#top"
+          className="group inline-flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          aria-label="Adams Kiptalam, back to top"
         >
-          {theme === "dark" ? (
-            <PiSunHorizon color="#FBBF24" size={20} aria-hidden="true" />
-          ) : (
-            <GiMoonOrbit color="#818CF8" size={20} aria-hidden="true" />
-          )}
-        </button>
+          <span className="grid size-10 place-items-center rounded-xl bg-primary text-sm font-bold tracking-tight text-primary-foreground shadow-sm">
+            AK
+          </span>
+          <span className="text-sm font-semibold tracking-tight text-text sm:text-base">
+            Adams Kiptalam
+          </span>
+        </a>
+
+        <div className="flex items-center gap-3 sm:gap-5">
+          <nav aria-label="Main navigation">
+            <ul className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-text-muted sm:gap-x-5 sm:text-sm">
+              {navigation.map(({ label, href }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    className="rounded-md transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <span className="h-5 w-px bg-border" aria-hidden="true" />
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-pressed={theme === "dark"}
+            className="grid size-9 shrink-0 place-items-center rounded-xl border border-border bg-surface text-text-muted transition hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            {theme === "dark" ? (
+              <PiSunHorizon color="#FBBF24" size={19} aria-hidden="true" />
+            ) : (
+              <GiMoonOrbit color="#818CF8" size={18} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
-
-      <p className="text-lg text-muted">
-        Full-Stack Software Developer <span className="mx-2 text-gray-500" aria-hidden="true">•</span>
-        Based in Kenya
-      </p>
-
-      <p className="max-w-3xl leading-relaxed">
-        I build production-oriented web applications, working across{" "}
-        <span className="inline-flex items-center gap-1 rounded-lg bg-surface-muted px-2 py-1">
-          <FaReact size={14} color="#61DAFB" aria-hidden="true" /> React
-        </span>{" "}
-        interfaces and{" "}
-        <span className="inline-flex items-center gap-1 rounded-lg bg-surface-muted px-2 py-1">
-          <FaNodeJs size={14} color="#68A063" aria-hidden="true" /> Node.js
-        </span>{" "}
-        backends. My work focuses on maintainable application architecture,
-        secure access control, and reliable data-driven features.
-      </p>
     </header>
   );
 }

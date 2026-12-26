@@ -4,7 +4,7 @@
 
 @theme {
   /* Typography */
-  --font-urbanist: 'Urbanist',  'Open Sans', sans-serif, system-ui;
+  --font-urbanist: 'Urbanist', 'Open Sans', sans-serif, system-ui;
   --font-inter: 'Inter', 'Open Sans', sans-serif, system-ui;
   --font-roboto: 'Roboto', 'Open Sans', sans-serif, system-ui;
 
@@ -20,61 +20,66 @@
   /* Borders */
   --color-border: #E5E7EB;
 
-  /* Primary (buttons, links, highlights) */
+  /* Primary */
   --color-primary: #2563EB;
   --color-primary-hover: #1D4ED8;
   --color-primary-foreground: #FFFFFF;
 
-  /* Accent (secondary highlights) */
+  /* Accent */
   --color-accent: #8B5CF6;
 
-  /* Status colors */
+  /* Status */
   --color-success: #16A34A;
   --color-warning: #F59E0B;
   --color-danger: #DC2626;
 }
 
-/* Dark mode overrides */
+/* Dark theme: slate/navy surfaces rather than near-black. */
 .dark {
-  --color-bg: #0F172A;
-  --color-surface: #111827;
-  --color-surface-muted: #1F2937;
+  --color-bg: #172033;
+  --color-surface: #202D42;
+  --color-surface-muted: #29384F;
 
-  --color-text: #F8FAFC;
-  --color-text-muted: #94A3B8;
+  --color-text: #F1F5F9;
+  --color-text-muted: #B3C0D1;
 
-  --color-border: #334155;
+  --color-border: #3A4960;
 
-  --color-primary: #3B82F6;
-  --color-primary-hover: #2563EB;
+  --color-primary: #60A5FA;
+  --color-primary-hover: #93C5FD;
+  --color-primary-foreground: #102039;
 
-  --color-accent: #A78BFA;
+  --color-accent: #C4B5FD;
 
-  --color-success: #22C55E;
+  --color-success: #4ADE80;
   --color-warning: #FBBF24;
   --color-danger: #F87171;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
 
 @keyframes fadeIn {
-  0% {
+  from {
     opacity: 0;
   }
-  25% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  75% {
-    opacity: 0.75;
-  }
-  100% {
+  to {
     opacity: 1;
   }
 }
 
 .animate-fadeIn {
-  will-change: opacity;
   animation: fadeIn 0.2s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fadeIn {
+    animation: none;
+  }
 }
