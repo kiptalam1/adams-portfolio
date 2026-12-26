@@ -37,27 +37,52 @@ export default function Header() {
       .filter(Boolean);
 
     function updateActiveSection() {
-      const activationLine = window.innerHeight * 0.25;
-      const currentSection = sections.find((section) => {
-        const bounds = section.getBoundingClientRect();
-        return bounds.top <= activationLine && bounds.bottom > activationLine;
-      });
+      const isAtPageBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
 
-      setActiveSection(currentSection?.id ?? null);
+      let nextActiveSection = null;
+
+      if (isAtPageBottom) {
+        nextActiveSection = sections.at(-1)?.id ?? null;
+      } else {
+        const activationLine = window.innerHeight * 0.25;
+
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top > activationLine) break;
+          nextActiveSection = section.id;
+        }
+      }
+
+      setActiveSection((current) =>
+        current === nextActiveSection ? current : nextActiveSection,
+      );
     }
 
-    const observer = new IntersectionObserver(updateActiveSection, {
-      rootMargin: "-20% 0px -70% 0px",
-      threshold: 0,
-    });
+    let animationFrameId = null;
 
-    sections.forEach((section) => observer.observe(section));
+    function scheduleActiveSectionUpdate() {
+      if (animationFrameId !== null) return;
+
+      animationFrameId = window.requestAnimationFrame(() => {
+        updateActiveSection();
+        animationFrameId = null;
+      });
+    }
+
     updateActiveSection();
-    window.addEventListener("resize", updateActiveSection);
+    window.addEventListener("scroll", scheduleActiveSectionUpdate, {
+      passive: true,
+    });
+    window.addEventListener("resize", scheduleActiveSectionUpdate);
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("scroll", scheduleActiveSectionUpdate);
+      window.removeEventListener("resize", scheduleActiveSectionUpdate);
+
+      if (animationFrameId !== null) {
+        window.cancelAnimationFrame(animationFrameId);
+      }
     };
   }, []);
 
