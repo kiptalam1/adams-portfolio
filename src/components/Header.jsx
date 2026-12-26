@@ -80,9 +80,29 @@ export default function Header() {
     });
     window.addEventListener("resize", scheduleActiveSectionUpdate);
 
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(scheduleActiveSectionUpdate)
+        : null;
+
+    if (resizeObserver) {
+      sections.forEach((section) => resizeObserver.observe(section));
+      resizeObserver.observe(document.documentElement);
+    }
+
+    document.fonts?.addEventListener(
+      "loadingdone",
+      scheduleActiveSectionUpdate,
+    );
+
     return () => {
       window.removeEventListener("scroll", scheduleActiveSectionUpdate);
       window.removeEventListener("resize", scheduleActiveSectionUpdate);
+      resizeObserver?.disconnect();
+      document.fonts?.removeEventListener(
+        "loadingdone",
+        scheduleActiveSectionUpdate,
+      );
 
       if (animationFrameId !== null) {
         window.cancelAnimationFrame(animationFrameId);
