@@ -1,23 +1,64 @@
+const focusAreas = [
+  "Authentication & authorization",
+  "Role-based access control",
+  "REST API design",
+  "Multi-tenant applications",
+  "Relational data modelling",
+  "Real-time features",
+];
+
 export default function About() {
   return (
-    <section className="mx-auto max-w-4xl space-y-3 py-8" aria-labelledby="about-heading">
-      <h2 id="about-heading" className="text-2xl font-semibold text-text">
-        About
-      </h2>
-      <p>
-        I'm a full-stack software developer focused on building useful web
-        applications from the user interface through to the backend.
-      </p>
-      <p>
-        I work with React, TypeScript, Node.js, and relational and document
-        databases. I enjoy solving application-level engineering problems,
-        particularly authentication and authorization, role-based access
-        control, REST APIs, multi-tenant data models, and real-time features.
-      </p>
-      <p>
-        I value clear architecture, maintainable code, and understanding the
-        trade-offs behind the systems I build.
-      </p>
+    <section
+      className="mx-auto grid max-w-6xl gap-8 border-t border-border py-16 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
+      aria-labelledby="about-heading"
+    >
+      <div className="space-y-3">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+          A little about me
+        </p>
+        <h2
+          id="about-heading"
+          className="text-3xl font-bold tracking-tight text-text sm:text-4xl"
+        >
+          I build software with the whole system in mind.
+        </h2>
+      </div>
+
+      <div className="space-y-6">
+        <div className="space-y-4 text-base leading-8 text-text-muted">
+          <p>
+            I'm a full-stack software developer focused on building useful web
+            applications, from the user interface through to the backend.
+          </p>
+          <p>
+            I work with React, TypeScript, Node.js, and relational and document
+            databases. I enjoy solving application-level engineering problems
+            involving identity, access control, APIs, data modelling, and
+            real-time functionality.
+          </p>
+          <p>
+            I value clear architecture, maintainable code, and understanding
+            the trade-offs behind the systems I build.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+          <h3 className="text-sm font-semibold text-text">
+            Areas I work with
+          </h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {focusAreas.map((area) => (
+              <li
+                key={area}
+                className="rounded-lg border border-border bg-surface-muted px-3 py-2 text-sm text-text-muted"
+              >
+                {area}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }
