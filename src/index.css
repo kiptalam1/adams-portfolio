@@ -61,13 +61,25 @@ html {
   scroll-padding-top: 6rem;
 }
 
-section[id],
-h2[id] {
-  scroll-margin-top: 6rem;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-fadeIn {
+    animation: none;
   }
 }
