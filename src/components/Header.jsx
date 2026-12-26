@@ -89,7 +89,7 @@ export default function Header() {
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             aria-pressed={theme === "dark"}
-            className="grid size-9 shrink-0 place-items-center rounded-xl border border-border bg-surface text-text-muted transition hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:hidden"
+            className="grid size-9 shrink-0 place-items-center rounded-xl border border-card-border bg-surface text-text-muted transition hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:hidden"
           >
             {theme === "dark" ? (
               <PiSunHorizon color="#FBBF24" size={19} aria-hidden="true" />
@@ -131,7 +131,7 @@ export default function Header() {
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             aria-pressed={theme === "dark"}
-            className="hidden size-9 shrink-0 place-items-center rounded-xl border border-border bg-surface text-text-muted transition hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:grid"
+            className="hidden size-9 shrink-0 place-items-center rounded-xl border border-card-border bg-surface text-text-muted transition hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:grid"
           >
             {theme === "dark" ? (
               <PiSunHorizon color="#FBBF24" size={19} aria-hidden="true" />
