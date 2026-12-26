@@ -12,11 +12,10 @@ import {
   SiReact,
   SiSocketdotio,
   SiTailwindcss,
-  SiTanstack,
   SiTypescript,
   SiVitest,
 } from "react-icons/si";
-import { VscGithub } from "react-icons/vsc";
+import { VscDatabase, VscGithub } from "react-icons/vsc";
 
 const skillGroups = [
   {
@@ -27,7 +26,7 @@ const skillGroups = [
       { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
       { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
       { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-      { name: "TanStack Query", icon: SiTanstack, color: "#FF4154" },
+      { name: "TanStack Query", icon: VscDatabase, color: "#FF4154" },
     ],
   },
   {
