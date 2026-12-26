@@ -1,3 +1,5 @@
+import profilePhoto from "../assets/adams-kiptalam.webp";
+
 const focusAreas = [
   "Authentication & authorization",
   "Role-based access control",
@@ -15,7 +17,7 @@ export default function About() {
     >
       <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8 lg:flex-col lg:items-start">
         <img
-          src="/adams-kiptalam.webp"
+          src={profilePhoto}
           alt="Portrait of Adams Kiptalam wearing a dark suit and tie"
           width="400"
           height="400"
@@ -24,15 +26,15 @@ export default function About() {
           className="h-40 w-40 shrink-0 rounded-2xl border border-card-border object-cover shadow-sm sm:h-44 sm:w-44 lg:h-48 lg:w-48"
         />
         <div className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-          A little about me
-        </p>
-        <h2
-          id="about-heading"
-          className="text-3xl font-bold tracking-tight text-text sm:text-4xl"
-        >
-          I build software with the whole system in mind.
-        </h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+            A little about me
+          </p>
+          <h2
+            id="about-heading"
+            className="text-3xl font-bold tracking-tight text-text sm:text-4xl"
+          >
+            I build software with the whole system in mind.
+          </h2>
         </div>
       </div>
 
