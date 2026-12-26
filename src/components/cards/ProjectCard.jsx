@@ -55,7 +55,7 @@ export default function ProjectCard({ project }) {
 
   return (
     <>
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-card-border bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
         <button
           type="button"
           onClick={() => setIsImageModalOpen(true)}
@@ -101,7 +101,7 @@ export default function ProjectCard({ project }) {
             {project.tech.map((technology) => (
               <li
                 key={technology}
-                className="rounded-lg border border-border bg-surface-muted px-2.5 py-1.5 text-xs font-medium text-text-muted"
+                className="rounded-lg border border-card-border bg-surface-muted px-2.5 py-1.5 text-xs font-medium text-text-muted"
               >
                 {technology}
               </li>
