@@ -12,6 +12,7 @@ const focusAreas = [
 export default function About() {
   return (
     <section
+      id="about"
       className="mx-auto grid max-w-6xl gap-8 border-t border-border py-16 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
       aria-labelledby="about-heading"
     >
