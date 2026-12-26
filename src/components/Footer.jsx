@@ -14,7 +14,7 @@ export default function Footer() {
         <a
           href="#top"
           aria-label="Adams Kiptalam, back to top"
-          className="group inline-flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className="group inline-flex items-center gap-3 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           <span
             className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-sm font-bold tracking-tight text-primary-foreground"
@@ -22,7 +22,7 @@ export default function Footer() {
           >
             AK
           </span>
-          <span>
+          <span className="text-left">
             <span className="block text-sm font-semibold text-text">
               Adams Kiptalam
             </span>
