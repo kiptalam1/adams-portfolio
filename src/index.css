@@ -4,7 +4,7 @@
 
 @theme {
   /* Typography */
-  --font-urbanist: 'Urbanist', 'Open Sans', system-ui, sans-serif;
+  --font-urbanist: 'Urbanist', system-ui, sans-serif;
 
   /* Backgrounds */
   --color-bg: #F9FAFB;
