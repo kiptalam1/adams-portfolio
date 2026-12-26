@@ -82,7 +82,7 @@ export default function Technologies() {
         {skillGroups.map((group) => (
           <article
             key={group.name}
-            className="rounded-2xl border border-border bg-surface p-5 shadow-sm transition-colors hover:border-primary/40 sm:p-6"
+            className="rounded-2xl border border-card-border bg-surface p-5 shadow-sm transition-colors hover:border-primary/40 sm:p-6"
           >
             <div className="mb-5 space-y-2">
               <h3 className="text-lg font-semibold text-text">{group.name}</h3>

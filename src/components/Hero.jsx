@@ -103,7 +103,7 @@ export default function Hero() {
               {coreStack.map((technology) => (
                 <span
                   key={technology}
-                  className="rounded-lg border border-border bg-surface-muted px-2.5 py-1.5 text-xs font-medium text-text-muted"
+                  className="rounded-lg border border-card-border bg-surface-muted px-2.5 py-1.5 text-xs font-medium text-text-muted"
                 >
                   {technology}
                 </span>

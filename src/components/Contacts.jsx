@@ -37,7 +37,7 @@ export default function Contacts() {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+      <div className="rounded-2xl border border-card-border bg-surface p-6 shadow-sm sm:p-8">
         <p className="text-sm font-medium text-text-muted">
           The best way to reach me
         </p>
