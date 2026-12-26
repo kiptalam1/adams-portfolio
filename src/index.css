@@ -17,6 +17,7 @@
 
   /* Borders */
   --color-border: #7C8796;
+  --color-card-border: #D1D5DB;
 
   /* Primary */
   --color-primary: #2563EB;
@@ -42,6 +43,7 @@
   --color-text-muted: #B3C0D1;
 
   --color-border: #8291A8;
+  --color-card-border: #3A4960;
 
   --color-primary: #60A5FA;
   --color-primary-hover: #93C5FD;
