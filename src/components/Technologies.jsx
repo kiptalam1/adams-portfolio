@@ -59,6 +59,7 @@ const skillGroups = [
 export default function Technologies() {
   return (
     <section
+      id="skills"
       className="mx-auto max-w-6xl border-t border-border py-16 sm:py-20"
       aria-labelledby="skills-heading"
     >
