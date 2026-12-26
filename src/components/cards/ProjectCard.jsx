@@ -115,7 +115,9 @@ export default function ProjectCard({ project }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded text-sm font-semibold text-primary transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
-                Live demo <span aria-hidden="true">↗</span>
+                Live demo
+                <span className="sr-only"> (opens in a new tab)</span>
+                <span aria-hidden="true">↗</span>
               </a>
             )}
             {project.githubUrl && (
@@ -125,7 +127,9 @@ export default function ProjectCard({ project }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded text-sm font-semibold text-text-muted transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
-                GitHub <span aria-hidden="true">↗</span>
+                GitHub
+                <span className="sr-only"> (opens in a new tab)</span>
+                <span aria-hidden="true">↗</span>
               </a>
             )}
           </div>
