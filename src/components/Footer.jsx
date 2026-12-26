@@ -32,8 +32,8 @@ export default function Footer() {
           </span>
         </a>
 
-        <nav aria-label="Footer navigation" className="self-center sm:self-auto">
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-medium text-text-muted">
+        <nav aria-label="Footer navigation" className="w-full sm:w-auto">
+          <ul className="flex flex-wrap items-center justify-start gap-x-6 gap-y-3 text-sm font-medium text-text-muted">
             {footerLinks.map(({ label, href }) => (
               <li key={label}>
                 <a
