@@ -4,7 +4,11 @@ import App from "./App";
 import "./index.css";
 
 
+const rootElement = document.getElementById("root");
+
+if (!rootElement) {
+  throw new Error('Root element "#root" was not found.');
+}
+
 inject();
-const container = document.getElementById("root");
-const root = createRoot(container);
-root.render(<App />);
+createRoot(rootElement).render(<App />);
