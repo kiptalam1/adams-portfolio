@@ -4,8 +4,7 @@
 	"description": "my portfolio website",
 	"scripts": {
 		"dev": "parcel src/index.html",
-		"build": "parcel build src/index.html && node scripts/copy-static-files.js",
-		"images:responsive": "node scripts/generate-responsive-images.js"
+		"build": "parcel build src/index.html && node scripts/copy-static-files.js"
 	},
 	"repository": {
 		"type": "git",
