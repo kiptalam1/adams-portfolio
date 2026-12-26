@@ -64,6 +64,7 @@ export default function ProjectCard({ project }) {
         >
           <img
             loading="lazy"
+            decoding="async"
             src={project.image}
             alt={`${project.title} application preview`}
             className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -155,11 +156,14 @@ export default function ProjectCard({ project }) {
           >
             Close <span aria-hidden="true">×</span>
           </button>
-          <img
-            src={project.image}
-            alt={`${project.title} application preview enlarged`}
-            className="mx-auto max-h-[calc(100dvh-10rem)] max-w-full rounded-xl object-contain shadow-2xl"
-          />
+          {isImageModalOpen && (
+            <img
+              src={project.image}
+              alt={`${project.title} application preview enlarged`}
+              decoding="async"
+              className="mx-auto max-h-[calc(100dvh-10rem)] max-w-full rounded-xl object-contain shadow-2xl"
+            />
+          )}
           <h3
             id={titleId}
             className="text-center text-base font-semibold text-white"
