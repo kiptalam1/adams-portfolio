@@ -10,7 +10,7 @@ export default function Footer() {
 
   return (
     <footer className="mx-auto max-w-6xl border-t border-border py-8 sm:py-10">
-      <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:gap-8 sm:text-left">
+      <div className="flex flex-col items-start gap-6 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-8">
         <a
           href="#top"
           aria-label="Adams Kiptalam, back to top"
@@ -32,7 +32,7 @@ export default function Footer() {
           </span>
         </a>
 
-        <nav aria-label="Footer navigation">
+        <nav aria-label="Footer navigation" className="self-center sm:self-auto">
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-medium text-text-muted">
             {footerLinks.map(({ label, href }) => (
               <li key={label}>
