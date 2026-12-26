@@ -15,7 +15,7 @@ export default function About() {
       className="mx-auto grid max-w-6xl gap-8 border-t border-border py-16 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
       aria-labelledby="about-heading"
     >
-      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8 lg:flex-col lg:items-start">
+      <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-8 lg:flex-col lg:items-start">
         <img
           src={profilePhoto}
           alt="Portrait of Adams Kiptalam wearing a dark suit and tie"
