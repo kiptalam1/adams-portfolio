@@ -1,4 +1,4 @@
-import profilePhoto from "../assets/adams-kiptalam.webp";
+const profilePhoto = new URL("../assets/adams-kiptalam.webp", import.meta.url).href;
 
 const focusAreas = [
   "Authentication & authorization",
