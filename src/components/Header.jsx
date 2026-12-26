@@ -51,6 +51,7 @@ export default function Header() {
         nextActiveSection = sections.at(-1)?.id ?? null;
       } else {
         const activationLine = window.innerHeight * 0.25;
+        nextActiveSection = sections[0]?.id ?? null;
 
         for (const section of sections) {
           if (section.getBoundingClientRect().top > activationLine) break;
