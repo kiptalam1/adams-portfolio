@@ -11,9 +11,12 @@
     />
     <title>Adams Kiptalam</title>
     <script>
-      const savedTheme = localStorage.getItem("theme");
-      if (savedTheme === "dark") {
-        document.documentElement.classList.add("dark");
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch {
+        // Use the default light theme when storage is unavailable.
       }
     </script>
   </head>
