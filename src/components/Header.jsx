@@ -25,7 +25,6 @@ export default function Header() {
 
   return (
     <header
-      id="top"
       className="-mx-5 sticky top-0 z-40 border-b border-border/70 bg-bg/90 px-5 py-4 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10"
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3">
