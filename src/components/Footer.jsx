@@ -1,5 +1,6 @@
 const footerLinks = [
-  { label: "About", href: "#about-heading" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
@@ -8,25 +9,31 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mx-auto max-w-6xl border-t border-border py-7 sm:py-8">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
+    <footer className="mx-auto max-w-6xl border-t border-border py-8 sm:py-10">
+      <div className="flex flex-col items-start gap-6 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+        <a
+          href="#top"
+          aria-label="Adams Kiptalam, back to top"
+          className="group inline-flex items-center gap-3 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        >
           <span
-            className="grid size-9 place-items-center rounded-lg bg-primary text-xs font-bold tracking-tight text-primary-foreground"
+            className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-sm font-bold tracking-tight text-primary-foreground"
             aria-hidden="true"
           >
             AK
           </span>
-          <div>
-            <p className="text-sm font-semibold text-text">Adams Kiptalam</p>
-            <p className="text-xs text-text-muted">
+          <span className="text-left">
+            <span className="block text-sm font-semibold text-text">
+              Adams Kiptalam
+            </span>
+            <span className="mt-0.5 block text-xs text-text-muted">
               Full-Stack Software Developer
-            </p>
-          </div>
-        </div>
+            </span>
+          </span>
+        </a>
 
-        <nav aria-label="Footer navigation">
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-text-muted">
+        <nav aria-label="Footer navigation" className="w-full sm:w-auto">
+          <ul className="flex flex-wrap items-center justify-start gap-x-6 gap-y-3 text-sm font-medium text-text-muted">
             {footerLinks.map(({ label, href }) => (
               <li key={label}>
                 <a
@@ -40,7 +47,7 @@ export default function Footer() {
             <li>
               <a
                 href="#top"
-                className="rounded-sm font-medium text-primary transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                className="rounded-sm text-primary transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
                 Back to top <span aria-hidden="true">↑</span>
               </a>
@@ -49,7 +56,7 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="mt-6 border-t border-border pt-5">
+      <div className="mt-7 border-t border-border pt-5 text-center sm:mt-8">
         <p className="text-xs text-text-muted">
           © {currentYear} Adams Kiptalam. Built with React and Tailwind CSS.
         </p>
