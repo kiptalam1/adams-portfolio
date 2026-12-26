@@ -66,8 +66,6 @@ export default function ProjectCard({ project }) {
             loading="lazy"
             decoding="async"
             src={project.image}
-            srcSet={project.imageSrcSet}
-            sizes="(min-width: 72rem) 36rem, (min-width: 48rem) calc(50vw - 2rem), calc(100vw - 2.5rem)"
             alt={`${project.title} application preview`}
             className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
