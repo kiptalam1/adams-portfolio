@@ -11,6 +11,7 @@ const coreStack = [
 export default function Hero() {
   return (
     <section
+      id="top"
       className="mx-auto grid max-w-6xl gap-10 py-16 sm:py-20 md:grid-cols-[1.35fr_0.8fr] md:items-center md:gap-14 lg:py-24"
       aria-labelledby="hero-title"
     >
