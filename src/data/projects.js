@@ -1,7 +1,7 @@
-const kaziImage = new URL("../assets/kazi-preview.png", import.meta.url).href;
-const productsImage = new URL("../assets/products.png", import.meta.url).href;
-const housekonektImage = new URL("../assets/housekonekt.png", import.meta.url).href;
-const projostackImage = new URL("../assets/workspaces.png", import.meta.url).href;
+const kaziImage = new URL("../assets/kazi-preview.webp", import.meta.url).href;
+const productsImage = new URL("../assets/products.webp", import.meta.url).href;
+const housekonektImage = new URL("../assets/housekonekt.webp", import.meta.url).href;
+const projostackImage = new URL("../assets/workspaces.webp", import.meta.url).href;
 
 const projectsData = [
   {
