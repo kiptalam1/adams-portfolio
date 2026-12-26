@@ -37,13 +37,17 @@ export default function Header() {
       .filter(Boolean);
 
     function updateActiveSection() {
+      const isAtPageTop = window.scrollY <= 2;
       const isAtPageBottom =
+        window.scrollY > 2 &&
         window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 2;
+          document.documentElement.scrollHeight - 2;
 
       let nextActiveSection = null;
 
-      if (isAtPageBottom) {
+      if (isAtPageTop) {
+        nextActiveSection = sections[0]?.id ?? null;
+      } else if (isAtPageBottom) {
         nextActiveSection = sections.at(-1)?.id ?? null;
       } else {
         const activationLine = window.innerHeight * 0.25;
