@@ -1,28 +1,43 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+
+let activeImageDialogs = 0;
+let originalBodyOverflow = "";
+
+function lockBodyScroll() {
+  if (activeImageDialogs === 0) {
+    originalBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+  }
+
+  activeImageDialogs += 1;
+}
+
+function unlockBodyScroll() {
+  activeImageDialogs = Math.max(0, activeImageDialogs - 1);
+
+  if (activeImageDialogs === 0) {
+    document.body.style.overflow = originalBodyOverflow;
+  }
+}
 
 export default function ProjectCard({ project }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
-  const closeButtonRef = useRef(null);
+  const dialogRef = useRef(null);
+  const titleId = useId();
 
   useEffect(() => {
-    if (!isImageModalOpen) return undefined;
+    const dialog = dialogRef.current;
+    if (!isImageModalOpen || !dialog) return undefined;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
-
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        setIsImageModalOpen(false);
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
+    lockBodyScroll();
+    dialog.showModal();
 
     return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      if (dialog.open) {
+        dialog.close();
+      }
+      unlockBodyScroll();
     };
   }, [isImageModalOpen]);
 
@@ -111,40 +126,38 @@ export default function ProjectCard({ project }) {
         </div>
       </article>
 
-      {isImageModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm animate-fadeIn"
-          onClick={() => setIsImageModalOpen(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-image-title"
-            className="relative w-full max-w-5xl"
-            onClick={(event) => event.stopPropagation()}
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        onClose={() => setIsImageModalOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            setIsImageModalOpen(false);
+          }
+        }}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-4 backdrop:bg-black/90 backdrop:backdrop-blur-sm"
+      >
+        <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col justify-center gap-3 py-2">
+          <button
+            type="button"
+            onClick={() => setIsImageModalOpen(false)}
+            className="ml-auto rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={() => setIsImageModalOpen(false)}
-              className="mb-3 ml-auto block rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Close <span aria-hidden="true">×</span>
-            </button>
-            <img
-              src={project.image}
-              alt={`${project.title} application preview enlarged`}
-              className="mx-auto max-h-[78vh] max-w-full rounded-xl object-contain shadow-2xl"
-            />
-            <h3
-              id="project-image-title"
-              className="mt-3 text-center text-base font-semibold text-white"
-            >
-              {project.title}
-            </h3>
-          </div>
+            Close <span aria-hidden="true">×</span>
+          </button>
+          <img
+            src={project.image}
+            alt={`${project.title} application preview enlarged`}
+            className="mx-auto max-h-[calc(100dvh-10rem)] max-w-full rounded-xl object-contain shadow-2xl"
+          />
+          <h3
+            id={titleId}
+            className="text-center text-base font-semibold text-white"
+          >
+            {project.title}
+          </h3>
         </div>
-      )}
+      </dialog>
     </>
   );
 }
