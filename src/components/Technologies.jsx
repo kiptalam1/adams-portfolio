@@ -21,6 +21,7 @@ import { VscGithub } from "react-icons/vsc";
 const skillGroups = [
   {
     name: "Frontend",
+    description: "Building accessible, responsive interfaces and managing client-side state.",
     skills: [
       { name: "React", icon: SiReact, color: "#61DAFB" },
       { name: "Next.js", icon: SiNextdotjs, color: "#8A8A8A" },
@@ -31,7 +32,8 @@ const skillGroups = [
     ],
   },
   {
-    name: "Backend & databases",
+    name: "Backend & data",
+    description: "Developing APIs, application logic, and database-backed features.",
     skills: [
       { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
       { name: "NestJS", icon: SiNestjs, color: "#E0234E" },
@@ -44,6 +46,7 @@ const skillGroups = [
   },
   {
     name: "Tools & testing",
+    description: "Version control and automated testing workflows.",
     skills: [
       { name: "Git", icon: SiGit, color: "#F05032" },
       { name: "GitHub", icon: VscGithub, color: "#8A8A8A" },
@@ -55,27 +58,60 @@ const skillGroups = [
 
 export default function Technologies() {
   return (
-    <section className="mx-auto max-w-4xl space-y-5 py-8" aria-labelledby="skills-heading">
-      <h2 id="skills-heading" className="text-2xl font-semibold text-text">
-        Technical Skills
-      </h2>
+    <section
+      className="mx-auto max-w-6xl border-t border-border py-16 sm:py-20"
+      aria-labelledby="skills-heading"
+    >
+      <div className="mb-8 max-w-2xl space-y-3">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+          Tools of the trade
+        </p>
+        <h2
+          id="skills-heading"
+          className="text-3xl font-bold tracking-tight text-text sm:text-4xl"
+        >
+          Technical skills
+        </h2>
+        <p className="text-base leading-7 text-text-muted">
+          The technologies I use to design, build, test, and maintain web
+          applications.
+        </p>
+      </div>
 
-      {skillGroups.map((group) => (
-        <div key={group.name} className="space-y-3">
-          <h3 className="text-lg font-semibold text-text">{group.name}</h3>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-            {group.skills.map(({ name, icon: Icon, color }) => (
-              <li
-                key={name}
-                className="flex items-center gap-3 rounded-md border border-border bg-surface p-3 transition hover:shadow-sm"
-              >
-                <Icon size={18} color={color} aria-hidden="true" />
-                <span className="text-sm text-text">{name}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <div className="grid gap-4 lg:grid-cols-3">
+        {skillGroups.map((group) => (
+          <article
+            key={group.name}
+            className="rounded-2xl border border-border bg-surface p-5 shadow-sm transition-colors hover:border-primary/40 sm:p-6"
+          >
+            <div className="mb-5 space-y-2">
+              <h3 className="text-lg font-semibold text-text">{group.name}</h3>
+              <p className="min-h-12 text-sm leading-6 text-text-muted">
+                {group.description}
+              </p>
+            </div>
+
+            <ul className="grid grid-cols-2 gap-2" aria-label={`${group.name} technologies`}>
+              {group.skills.map(({ name, icon: Icon, color }) => (
+                <li
+                  key={name}
+                  className="flex min-w-0 items-center gap-2 rounded-lg bg-surface-muted px-3 py-2.5"
+                >
+                  <Icon
+                    className="shrink-0"
+                    size={17}
+                    color={color}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate text-xs font-medium text-text sm:text-sm">
+                    {name}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
