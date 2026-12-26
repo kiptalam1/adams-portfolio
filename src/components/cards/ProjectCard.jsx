@@ -31,7 +31,13 @@ export default function ProjectCard({ project }) {
     if (!isImageModalOpen || !dialog) return undefined;
 
     lockBodyScroll();
-    dialog.showModal();
+
+    try {
+      dialog.showModal();
+    } catch (error) {
+      unlockBodyScroll();
+      throw error;
+    }
 
     return () => {
       if (dialog.open) {
